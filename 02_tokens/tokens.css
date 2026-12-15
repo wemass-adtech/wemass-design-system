@@ -1,0 +1,181 @@
+/* WEMASS · tokens (reflejo de tokens.json). Tema: <html data-theme="light|dark"> */
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-ExtraLight.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-ExtraLight.ttf") format("truetype"); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-Light.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-Regular.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-SemiBold.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-Bold.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-Black.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-Black.ttf") format("truetype"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-ExtraLightItalic.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-ExtraLightItalic.ttf") format("truetype"); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-LightItalic.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-LightItalic.ttf") format("truetype"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-Italic.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-SemiBoldItalic.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-SemiBoldItalic.ttf") format("truetype"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url("../04_tipografias/Titillium_Web/woff2/TitilliumWeb-BoldItalic.woff2") format("woff2"), url("../04_tipografias/Titillium_Web/TitilliumWeb-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../04_tipografias/Montserrat/woff2/Montserrat-Light.woff2") format("woff2"), url("../04_tipografias/Montserrat/Montserrat-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../04_tipografias/Montserrat/woff2/Montserrat-Regular.woff2") format("woff2"), url("../04_tipografias/Montserrat/Montserrat-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../04_tipografias/Montserrat/woff2/Montserrat-Medium.woff2") format("woff2"), url("../04_tipografias/Montserrat/Montserrat-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../04_tipografias/Montserrat/woff2/Montserrat-SemiBold.woff2") format("woff2"), url("../04_tipografias/Montserrat/Montserrat-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../04_tipografias/Montserrat/woff2/Montserrat-Bold.woff2") format("woff2"), url("../04_tipografias/Montserrat/Montserrat-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root, [data-theme="light"] {
+  --brand-green: #A0D618;
+  --brand-navy: #26343F;
+  --brand-night: #051726;
+  --brand-slate: #515D65;
+  --brand-green-light: #D9EFA3;
+  --brand-gray: #EDEDED;
+  --brand-white: #FFFFFF;
+  --campaign-violet: #6D43E8;
+  --showroom-paper: #F7F9F7;
+  --showroom-ink: #24333D;
+  --showroom-line: #DFE5E2;
+  --logo-ink: var(--brand-navy);
+  --bg: var(--showroom-paper);
+  --surface: var(--brand-white);
+  --surface-strong: #F1F4F2;
+  --ink-strong: var(--showroom-ink);
+  --ink: var(--showroom-ink);
+  --ink-muted: #59666D;
+  --border: var(--showroom-line);
+  --divider: #D4DAD7;
+  --border-strong: #7E888F;
+  --accent: var(--brand-green);
+  --accent-hover: #8FC00F;
+  --on-accent: var(--showroom-ink);
+  --accent-subtle: var(--brand-green-light);
+  --on-accent-subtle: var(--showroom-ink);
+  --accent-text: #6E9310;
+  --focus: #6E9310;
+  --danger: #B42318;
+  --warning: #8A5300;
+  --info: #1F5FA8;
+  --zone-safe: #00AD58;
+  --zone-extended: #263B44;
+  --zone-on: var(--brand-night);
+  --success: #3E6B00;
+  --ghost: #ECF0ED;
+  --code-ink: #24333D;
+  --code-muted: #5E6A71;
+  --code-keyword: #5B3CC4;
+  --code-string: #3E6B00;
+  --code-number: #8A5300;
+  --code-tag: #B42318;
+  --code-attr: #1F5FA8;
+  --glow: #A0D618;
+  --shade: rgba(38, 52, 63, 0.22);
+  --gradient: linear-gradient(135deg, #0E2CC2 0%, #560BB5 60%, #560BB5 100%);
+  --on-gradient: #FFFFFF;
+  --on-gradient-muted: #A9B4BC;
+  --shadow-sm: none;
+  --shadow-md: 0 14px 36px rgba(36,51,61,0.09);
+  --shadow-lg: none;
+}
+[data-theme="dark"] {
+  --brand-green: #A0D618;
+  --brand-navy: #26343F;
+  --brand-night: #051726;
+  --brand-slate: #515D65;
+  --brand-green-light: #D9EFA3;
+  --brand-gray: #EDEDED;
+  --brand-white: #FFFFFF;
+  --campaign-violet: #6D43E8;
+  --showroom-paper: #F7F9F7;
+  --showroom-ink: #24333D;
+  --showroom-line: #DFE5E2;
+  --logo-ink: var(--brand-white);
+  --bg: var(--brand-night);
+  --surface: #0F2231;
+  --surface-strong: var(--brand-navy);
+  --ink-strong: var(--brand-white);
+  --ink: var(--brand-white);
+  --ink-muted: #A9B4BC;
+  --border: #22384A;
+  --divider: #2E4352;
+  --border-strong: #7D8B95;
+  --accent: var(--brand-green);
+  --accent-hover: #B7E051;
+  --on-accent: var(--showroom-ink);
+  --accent-subtle: #213923;
+  --on-accent-subtle: var(--brand-green-light);
+  --accent-text: var(--brand-green);
+  --focus: var(--brand-green);
+  --danger: #FF8A7A;
+  --warning: #FFC266;
+  --info: #8CB8F0;
+  --zone-safe: #00AD58;
+  --zone-extended: #263B44;
+  --zone-on: var(--brand-night);
+  --success: #B7E051;
+  --ghost: #0C2236;
+  --code-ink: #E3E9ED;
+  --code-muted: #A9B4BC;
+  --code-keyword: #C3B4FF;
+  --code-string: #B7E051;
+  --code-number: #FFC266;
+  --code-tag: #FF9C8F;
+  --code-attr: #8CB8F0;
+  --glow: #A0D618;
+  --shade: rgba(0, 0, 0, 0.6);
+  --gradient: linear-gradient(135deg, #0E2CC2 0%, #560BB5 60%, #560BB5 100%);
+  --on-gradient: #FFFFFF;
+  --on-gradient-muted: #A9B4BC;
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
+  --shadow-lg: none;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
+  --font-display: "Titillium Web", "Segoe UI", system-ui, sans-serif;
+  --font-text: "Titillium Web", "Segoe UI", system-ui, sans-serif;
+  --font-numeric: Montserrat, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --motion-fast: 120ms;
+  --motion-base: 240ms;
+  --motion-slow: 400ms;
+  --motion-stagger: 40ms;
+  --ease-out: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --line-accent: 2px;
+  --line-focus: 2px;
+}
+
+/* Estilos tipográficos: .wm-type-<estilo> (D-34). Sin clases genéricas. */
+.wm-type-numeral { font-family: var(--font-numeric); font-size: 160px; line-height: 1; font-weight: 300; }
+.wm-type-kpi { font-family: var(--font-numeric); font-size: 48px; line-height: 52px; font-weight: 600; letter-spacing: -0.02em; }
+.wm-type-index-num { font-family: var(--font-numeric); font-size: 40px; line-height: 44px; font-weight: 400; }
+.wm-type-num-label { font-family: var(--font-numeric); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em; }
+.wm-type-hero { font-family: var(--font-display); font-size: 96px; line-height: 0.95; font-weight: 300; letter-spacing: -0.03em; }
+.wm-type-h1 { font-family: var(--font-display); font-size: 60px; line-height: 1; font-weight: 300; letter-spacing: -0.025em; }
+.wm-type-h2 { font-family: var(--font-display); font-size: 40px; line-height: 1.05; font-weight: 300; letter-spacing: -0.015em; }
+.wm-type-h3 { font-family: var(--font-display); font-size: 24px; line-height: 30px; font-weight: 600; }
+.wm-type-h4 { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 600; }
+.wm-type-eyebrow { font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.15em; }
+.wm-type-meta { font-family: var(--font-display); font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0.15em; }
+.wm-type-claim { font-family: var(--font-display); font-size: 19px; line-height: 1.25; font-weight: 600; }
+.wm-type-lead { font-family: var(--font-text); font-size: 21px; line-height: 1.42; font-weight: 400; }
+.wm-type-body-lg { font-family: var(--font-text); font-size: 18px; line-height: 28px; font-weight: 400; }
+.wm-type-body { font-family: var(--font-text); font-size: 16px; line-height: 24px; font-weight: 400; }
+.wm-type-body-strong { font-family: var(--font-text); font-size: 16px; line-height: 24px; font-weight: 600; }
+.wm-type-body-sm { font-family: var(--font-text); font-size: 14px; line-height: 20px; font-weight: 400; }
+.wm-type-caption { font-family: var(--font-text); font-size: 12px; line-height: 16px; font-weight: 400; }
+.wm-type-label { font-family: var(--font-display); font-size: 14px; line-height: 20px; font-weight: 600; }
+.wm-type-button { font-family: var(--font-display); font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; }
+.wm-type-chip { font-family: var(--font-text); font-size: 13px; line-height: 16px; font-weight: 400; letter-spacing: 0.02em; }
+.wm-type-tag { font-family: var(--font-display); font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.08em; }
+.wm-type-slide-title { font-family: var(--font-display); font-size: 84px; line-height: 0.95; font-weight: 300; letter-spacing: -0.025em; }
+.wm-type-slide-subtitle { font-family: var(--font-text); font-size: 28px; line-height: 36px; font-weight: 400; }
+.wm-type-slide-body { font-family: var(--font-text); font-size: 24px; line-height: 34px; font-weight: 400; }
+.wm-type-slide-caption { font-family: var(--font-text); font-size: 16px; line-height: 22px; font-weight: 400; }

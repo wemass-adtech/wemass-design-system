@@ -1,0 +1,26 @@
+# Sistema de diseño WEMASS
+
+Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en tema claro y oscuro. Versión 2027.0.6 (2026-12-15); cambios en [CHANGELOG.md](CHANGELOG.md).
+
+**Sitio:** https://wemass-adtech.github.io/wemass-design-system/ · **Para asistentes de IA:** [llms.txt](llms.txt)
+
+## Por dónde empezar
+
+| Si vas a… | Lee |
+| --- | --- |
+| Entender el sistema | [00_CONTEXTO.md](00_CONTEXTO.md) y [brand-book.md](01_marca/brand-book.md) |
+| Ver las reglas en vigor | [09_decisiones/INDICE.md](09_decisiones/INDICE.md) |
+| Maquetar una plataforma | [INSTRUCCIONES_PLATAFORMAS.md](INSTRUCCIONES_PLATAFORMAS.md) |
+| Usar un componente | [01_marca/componentes/](01_marca/componentes/) y [exposición](https://wemass-adtech.github.io/wemass-design-system/05_ui/exposicion.html) |
+| Usar tokens y CSS | [02_tokens/](02_tokens/) y [05_ui/](05_ui/) |
+| Sincronizar la copia de una plataforma | [scripts/sincronizar-plataforma.py](scripts/sincronizar-plataforma.py) |
+
+## Con un asistente de IA
+
+Dale la dirección `https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/llms.txt`. Es un índice corto con las reglas esenciales y los enlaces a cada archivo.
+
+## Contenido
+
+`00_CONTEXTO.md` el sistema en un archivo · `01_marca` brand book y fichas de componentes · `02_tokens` tokens · `03_*` logos, iconos de marca y fondos · `04_tipografias` Titillium Web y Montserrat · `05_ui` CSS, JS, catálogo de componentes e iconos Lucide · `09_decisiones` reglas en vigor y flujo de propuestas · `scripts` utilidades.
+
+Licencias y derechos: [NOTICE.md](NOTICE.md).

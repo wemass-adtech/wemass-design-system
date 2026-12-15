@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEMASS · Sistema de diseño</title>
+<meta name="description" content="Sistema de diseño de WEMASS: reglas de marca, tokens, componentes y presentaciones, en tema claro y oscuro.">
+<script src="05_ui/wemass-theme.js"></script>
+<link rel="stylesheet" href="05_ui/wemass.css">
+<style>
+ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-text); }
+ .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; }
+ .top img { height: 24px; }
+ main { max-width: 1040px; margin: 0 auto; padding: 56px 32px 96px; }
+ h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; margin: 20px 0 8px; }
+ .linea { width: 100%; max-width: 360px; height: 2px; background: var(--accent); margin: 0 0 28px; }
+ .wm-lead { max-width: 640px; }
+ h2 { font: 600 13px/20px var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); margin: 64px 0 20px; }
+ .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px 40px; }
+ .grid a { display: block; color: var(--ink); text-decoration: none; border-top: 2px solid var(--divider); padding-top: 16px; }
+ .grid a:hover { border-top-color: var(--accent); }
+ .grid b { display: block; font: 600 20px/28px var(--font-text); }
+ .grid span { color: var(--ink-muted); font-size: 16px; line-height: 24px; }
+ pre { margin: 0; padding: 20px 24px; background: var(--surface-strong); font: 400 14px/22px ui-monospace, Consolas, monospace; white-space: pre-wrap; user-select: all; }
+ .nota { color: var(--ink-muted); font-size: 14px; line-height: 22px; margin-top: 12px; }
+ footer { max-width: 1040px; margin: 0 auto; padding: 0 32px 48px; color: var(--ink-muted); font-size: 14px; }
+</style></head>
+<body>
+<div class="top">
+  <img class="wm-logo-light" src="03_logos/svg/wemass-fondosclaros.svg" alt="WEMASS"><img class="wm-logo-dark" src="03_logos/svg/wemass-fondososcuros.svg" alt="WEMASS">
+  <div data-theme-picker></div>
+</div>
+<main>
+  <span class="wm-eyebrow">Sistema de diseño · 2027.0.6</span>
+  <h1>WEMASS</h1>
+  <div class="linea"></div>
+  <p class="wm-lead">Reglas de marca, tokens, componentes y presentaciones de WEMASS, en tema claro y oscuro. Pensado para personas y para asistentes de IA.</p>
+
+  <h2>Consultar</h2>
+  <div class="grid">
+    <a href="05_ui/exposicion.html"><b>Tokens y componentes</b><span>Color, tipografía, espaciado, movimiento y los 40 componentes con su demostración.</span></a>
+    <a href="05_ui/componentes.html"><b>Catálogo de componentes</b><span>Cada componente en uso, con claro y oscuro.</span></a>
+    <a href="https://github.com/wemass-adtech/wemass-design-system/blob/main/01_marca/brand-book.md"><b>Brand book</b><span>Principios, color, tipografía, maquetación, movimiento y temas.</span></a>
+    <a href="https://github.com/wemass-adtech/wemass-design-system/blob/main/09_decisiones/INDICE.md"><b>Reglas en vigor</b><span>Cada decisión del sistema con su ID y su estado.</span></a>
+    <a href="https://github.com/wemass-adtech/wemass-design-system/blob/main/INSTRUCCIONES_PLATAFORMAS.md"><b>Para plataformas</b><span>Cómo consumir el sistema y cómo proponer un cambio.</span></a>
+    <a href="https://github.com/wemass-adtech/wemass-design-system/blob/main/CHANGELOG.md"><b>Cambios</b><span>Historial de versiones del sistema.</span></a>
+  </div>
+
+  <h2>Con un asistente de IA</h2>
+  <p class="wm-lead" style="font-size:18px">Pega esto en la conversación. El asistente lee el índice y baja solo lo que necesita.</p>
+  <pre>Lee https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/llms.txt y aplica el sistema de diseño WEMASS a lo que te pida. Respeta sus reglas: sin radios, sin bordes ni cajas en el contenido, verde #A0D618 como único acento, tipografía Titillium Web y Montserrat. No inventes contenido.</pre>
+  <p class="nota">También puedes darle <a class="wm-link" href="llms.txt">llms.txt</a> o <a class="wm-link" href="https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/00_CONTEXTO.md">00_CONTEXTO.md</a> (el contexto completo en un solo archivo).</p>
+
+  <h2>Descargar</h2>
+  <div class="grid">
+    <a href="02_tokens/tokens.css"><b>tokens.css</b><span>Variables CSS, tema con data-theme.</span></a>
+    <a href="02_tokens/tokens.json"><b>tokens.json</b><span>Los mismos tokens como datos.</span></a>
+    <a href="05_ui/wemass.css"><b>wemass.css</b><span>Clases .wm-* de los componentes.</span></a>
+  </div>
+</main>
+<footer>© WEMASS. Ver <a class="wm-link" href="https://github.com/wemass-adtech/wemass-design-system/blob/main/NOTICE.md">NOTICE</a> para licencias. Versión 2027.0.6 · 2026-12-15.</footer>
+</body></html>

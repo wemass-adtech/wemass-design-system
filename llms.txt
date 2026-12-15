@@ -1,0 +1,29 @@
+# WEMASS · Sistema de diseño
+
+> Sistema de diseño de WEMASS (marketplace de publicidad premium): reglas de marca, tokens, componentes web y presentaciones, en tema claro y oscuro. Versión 2027.0.6 (2026-12-15). Si un documento contradice a `09_decisiones/INDICE.md`, manda el índice.
+
+Reglas esenciales: verde #A0D618 como único acento y nunca blanco sobre verde; fondos planos; sin radios, sin bordes y sin cajas en el contenido; titulares en Titillium Web Light con una línea verde de 2 px; Titillium Web para el texto y Montserrat para números; tema claro y oscuro con `<html data-theme="light|dark">`. No se inventa contenido: lo que no esté en la referencia se consulta.
+
+## Empieza aquí
+- [Contexto](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/00_CONTEXTO.md): el sistema en un solo archivo, apto para pegar como instrucciones.
+- [Brand book](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/01_marca/brand-book.md): referencia completa de las reglas.
+- [Reglas en vigor](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/09_decisiones/INDICE.md): cada decisión con su ID y estado.
+
+## Construir interfaces
+- [Instrucciones para plataformas](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/INSTRUCCIONES_PLATAFORMAS.md): cómo consumir el sistema y cómo proponer cambios.
+- [Tokens (CSS)](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/02_tokens/tokens.css): variables por tema.
+- [Tokens (JSON)](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/02_tokens/tokens.json): fuente de los tokens.
+- [Clases de componentes](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/05_ui/wemass.css): `.wm-*`.
+- [Fichas de componentes](https://github.com/wemass-adtech/wemass-design-system/tree/main/01_marca/componentes): una ficha `.md` por componente.
+- [Tokens y componentes con demostración](https://wemass-adtech.github.io/wemass-design-system/05_ui/exposicion.html)
+
+## Presentaciones
+- [Anatomía de la slide](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/01_marca/componentes/SlideLayout.md): tipos de slide, movimiento y tema claro.
+- [Elementos de slide](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/01_marca/componentes/SlideElements.md): los 17 elementos visuales.
+
+## Activos
+- [Logos](https://github.com/wemass-adtech/wemass-design-system/tree/main/03_logos), [iconos de marca](https://github.com/wemass-adtech/wemass-design-system/tree/main/03_iconos-marca) y [tipografías](https://github.com/wemass-adtech/wemass-design-system/tree/main/04_tipografias) (Titillium Web y Montserrat, licencia OFL).
+
+## Opcional
+- [Cambios por versión](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/CHANGELOG.md)
+- [Cómo se proponen cambios](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/09_decisiones/LEEME.md)
