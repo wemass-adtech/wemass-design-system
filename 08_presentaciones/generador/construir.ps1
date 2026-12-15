@@ -8,7 +8,7 @@ if (-not $Salida) { $Salida = Join-Path $PSScriptRoot ([IO.Path]::GetFileNameWit
 # Construye la presentación: pptxgenjs -> transiciones y animaciones -> PowerPoint lo guarda con las fuentes incrustadas.
 # Necesita Node, Python con Pillow y PowerPoint. La primera vez: npm install (en esta carpeta).
 $ErrorActionPreference = 'Stop'
-$tmp = Join-Path $env:TEMP 'wemass-mediakit'
+$tmp = Join-Path $env:TEMP 'wemass-generador'
 New-Item -ItemType Directory -Force $tmp | Out-Null
 $base = Join-Path $tmp 'base.pptx'; $anim = Join-Path $tmp 'anim.pptx'
 node (Join-Path $PSScriptRoot $Contenido) $base
