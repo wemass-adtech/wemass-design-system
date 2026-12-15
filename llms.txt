@@ -24,6 +24,10 @@ Reglas esenciales: verde #A0D618 como único acento y nunca blanco sobre verde; 
 ## Activos
 - [Logos](https://github.com/wemass-adtech/wemass-design-system/tree/main/03_logos), [iconos de marca](https://github.com/wemass-adtech/wemass-design-system/tree/main/03_iconos-marca) y [tipografías](https://github.com/wemass-adtech/wemass-design-system/tree/main/04_tipografias) (Titillium Web y Montserrat, licencia OFL).
 
+## Versión y cambios
+- [VERSION](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/VERSION): versión actual y fecha (línea 1 y 2). Cita siempre la versión con la que trabajas.
+- [Cambios por versión](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/CHANGELOG.md): léelo para saber qué cambió entre la copia que te pasan y la actual.
+- [Releases](https://github.com/wemass-adtech/wemass-design-system/releases): una por versión.
+
 ## Opcional
-- [Cambios por versión](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/CHANGELOG.md)
 - [Cómo se proponen cambios](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/09_decisiones/LEEME.md)

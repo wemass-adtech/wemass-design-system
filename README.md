@@ -15,6 +15,18 @@ Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en te
 | Usar tokens y CSS | [02_tokens/](02_tokens/) y [05_ui/](05_ui/) |
 | Sincronizar la copia de una plataforma | [scripts/sincronizar-plataforma.py](scripts/sincronizar-plataforma.py) |
 
+## Versión y estado
+
+| | |
+| --- | --- |
+| Versión actual | **2027.0.6** (2026-12-15), archivo [VERSION](VERSION) |
+| Qué cambió | [CHANGELOG.md](CHANGELOG.md), la entrada más reciente va arriba |
+| Versiones anteriores | [Releases](https://github.com/wemass-adtech/wemass-design-system/releases), una por versión con su etiqueta `v<versión>` |
+
+**Si usas una copia del sistema** (una plataforma, una plantilla), mira el archivo `VERSION-DS.txt` de tu carpeta `ds/`: si su versión es anterior a la actual, lee las entradas del CHANGELOG entre las dos y actualiza con `python scripts/sincronizar-plataforma.py <tu carpeta ds> --aplicar`. Si tu versión coincide, no hay nada que hacer.
+
+**Si eres un asistente de IA,** cita siempre la versión con la que trabajas y, si el usuario te pasa una copia antigua, avísale de las diferencias del CHANGELOG antes de aplicar nada.
+
 ## Con un asistente de IA
 
 Dale la dirección `https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/llms.txt`. Es un índice corto con las reglas esenciales y los enlaces a cada archivo.
