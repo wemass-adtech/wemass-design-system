@@ -17,7 +17,7 @@ WEMASS es un marketplace de publicidad premium: web, mobile, audio y CTV desde u
 - **Fondos**: `03_fondos/LEEME.md`.
 - **Tipografías**: `04_tipografias/` (Titillium Web y Montserrat, TTF y WOFF2, licencia OFL).
 - **Interfaz**: `05_ui/wemass.css` (componentes), `wemass-theme.js`, `wemass-pivot.js`, `wemass-facet.js`, `wemass-motion.js`, `componentes.html` (catálogo) e `iconos-lucide/` (iconos e `icons.css`).
-- **Presentaciones**: reglas en `01_marca/componentes/SlideLayout.md` y `SlideElements.md`. Los archivos de las presentaciones no se publican.
+- **Presentaciones**: reglas en `01_marca/componentes/SlideLayout.md` y `SlideElements.md`; generador en `08_presentaciones/generador/` (motor y presentación de ejemplo). Los archivos del mediakit no se publican.
 - **Reglas en vigor y propuestas**: `09_decisiones/` (índice, flujo, plantilla y propuestas de las plataformas).
 - **Plataformas**: `INSTRUCCIONES_PLATAFORMAS.md`.
 

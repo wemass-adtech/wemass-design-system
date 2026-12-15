@@ -1,0 +1,15 @@
+{
+  "name": "wemass-generador",
+  "version": "1.0.0",
+  "description": "Generador de presentaciones WEMASS",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "lucide-static": "^1.52.0",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.35.6"
+  }
+}

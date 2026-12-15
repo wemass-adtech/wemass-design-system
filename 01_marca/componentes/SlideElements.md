@@ -1,6 +1,6 @@
 # SlideElements
 
-Los 17 elementos visuales de las slides del mediakit 2027 (v6, claro y oscuro). Son piezas de PowerPoint construidas por el generador interno de presentaciones; no son clases de `wemass.css`. Los recortes del mediakit no se publican; se describen en `05_ui/exposicion.html`. Reglas generales en [SlideLayout](SlideLayout.md), D-38, D-39 y D-40.
+Los 17 elementos visuales de las slides del mediakit 2027 (v6, claro y oscuro). Son piezas de PowerPoint construidas por el generador de `08_presentaciones/generador/`; no son clases de `wemass.css`. Los recortes del mediakit no se publican; se describen en `05_ui/exposicion.html`. Reglas generales en [SlideLayout](SlideLayout.md), D-38, D-39 y D-40.
 
 Todos los colores salen de `02_tokens/tokens.json` por el tema; el generador no escribe colores propios salvo los halos de fondo. Los números de slide son los de la v6.
 

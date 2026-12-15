@@ -18,6 +18,24 @@
  .grid a:hover { border-top-color: var(--accent); }
  .grid b { display: block; font: 600 20px/28px var(--font-text); }
  .grid span { color: var(--ink-muted); font-size: 16px; line-height: 24px; }
+ .ver { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 36px; }
+ .ver a { display: block; padding: 24px 28px; background: var(--gradient); color: var(--on-gradient); text-decoration: none; }
+ .ver a:hover { filter: brightness(1.12); }
+ .ver b { display: block; font: 600 22px/30px var(--font-text); }
+ .ver span { font-size: 16px; line-height: 24px; }
+ .reglas { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 40px; }
+ .reglas li { position: relative; padding-left: 22px; font-size: 17px; line-height: 26px; }
+ .reglas li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; background: var(--accent); }
+ .sws { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px 28px; }
+ .sw { display: flex; gap: 14px; align-items: center; }
+ .sw i { flex: none; width: 56px; height: 56px; }
+ .sw b { display: block; font: 600 15px/22px var(--font-text); }
+ .sw code, .sw span { display: block; background: none; padding: 0; border: 0; font: 400 12px/18px ui-monospace, Consolas, monospace; color: var(--ink-muted); }
+ .tipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 40px; align-items: end; }
+ .tipos small { display: block; font: 400 12px/18px ui-monospace, Consolas, monospace; color: var(--ink-muted); margin-top: 10px; }
+ .tit { font-family: var(--font-display); font-weight: 300; font-size: 52px; line-height: 1.1; margin: 0; display: inline-block; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+ .num { font-family: var(--font-numeric); font-weight: 600; font-size: 56px; line-height: 1.1; color: var(--ink); }
+ .uso { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 8px; }
  pre { margin: 0; padding: 20px 24px; background: var(--surface-strong); font: 400 14px/22px ui-monospace, Consolas, monospace; white-space: pre-wrap; user-select: all; }
  .nota { color: var(--ink-muted); font-size: 14px; line-height: 22px; margin-top: 12px; }
  footer { max-width: 1040px; margin: 0 auto; padding: 0 32px 48px; color: var(--ink-muted); font-size: 14px; }
@@ -28,10 +46,41 @@
   <div data-theme-picker></div>
 </div>
 <main>
-  <span class="wm-eyebrow">Sistema de diseño · 2027.0.6</span>
+  <span class="wm-eyebrow">Sistema de diseño · 2027.0.7</span>
   <h1>WEMASS</h1>
   <div class="linea"></div>
   <p class="wm-lead">Reglas de marca, tokens, componentes y presentaciones de WEMASS, en tema claro y oscuro. Pensado para personas y para asistentes de IA.</p>
+
+  <div class="ver">
+    <a href="05_ui/exposicion.html"><b>Ver tokens y componentes →</b><span>Toda la paleta, la tipografía, el movimiento y los 40 componentes con su demostración, en claro y oscuro.</span></a>
+    <a href="05_ui/componentes.html"><b>Ver el catálogo de componentes →</b><span>Cada componente en uso, tal y como se ve en una pantalla.</span></a>
+  </div>
+
+  <h2>El estilo en seis reglas</h2>
+  <ul class="reglas">
+    <li>Verde #A0D618 como único acento. Texto sobre verde en azul noche, nunca blanco.</li>
+    <li>Fondos planos de color. El degradado azul → violeta, solo en iconos y bloques destacados.</li>
+    <li>Sin radios: todas las esquinas son rectas, también los puntos y las viñetas.</li>
+    <li>Sin bordes ni cajas en el contenido: se agrupa con espacio, alineación y líneas.</li>
+    <li>Titulares en Titillium Web Light, con una línea verde de 2 px que nace en el borde izquierdo.</li>
+    <li>Tema claro y oscuro con la misma estructura; el verde no se usa como texto en el claro.</li>
+  </ul>
+
+  <h2>Color</h2>
+  <div class="sws"><div class="sw"><i style="background:var(--bg)"></i><div><b>Fondo</b><code>--bg</code><span>#F7F9F7 · #051726</span></div></div><div class="sw"><i style="background:var(--surface)"></i><div><b>Superficie</b><code>--surface</code><span>#FFFFFF · #0F2231</span></div></div><div class="sw"><i style="background:var(--surface-strong)"></i><div><b>Superficie fuerte</b><code>--surface-strong</code><span>#F1F4F2 · #26343F</span></div></div><div class="sw"><i style="background:var(--ink)"></i><div><b>Tinta (texto)</b><code>--ink</code><span>#24333D · #FFFFFF</span></div></div><div class="sw"><i style="background:var(--ink-muted)"></i><div><b>Texto secundario</b><code>--ink-muted</code><span>#59666D · #A9B4BC</span></div></div><div class="sw"><i style="background:var(--accent)"></i><div><b>Verde WEMASS (acento)</b><code>--accent</code><span>#A0D618</span></div></div><div class="sw"><i style="background:var(--on-accent)"></i><div><b>Texto sobre verde</b><code>--on-accent</code><span>#24333D</span></div></div><div class="sw"><i style="background:var(--gradient)"></i><div><b>Degradado de marca</b><code>--gradient</code><span>azul → violeta</span></div></div><div class="sw"><i style="background:var(--divider)"></i><div><b>Línea divisoria</b><code>--divider</code><span>#D4DAD7 · #2E4352</span></div></div></div>
+  <p class="nota">Cambia de tema con el selector de arriba: las muestras siguen el tema. Todos los tokens, en <a class="wm-link" href="05_ui/exposicion.html#color">la exposición</a>.</p>
+
+  <h2>Tipografía</h2>
+  <div class="tipos">
+    <div><p class="tit">Un titular claro</p><small>Titillium Web Light · titulares, con la línea verde</small></div>
+    <div><p style="margin:0;font-size:19px;line-height:28px">Titillium Web Regular para todo el texto corrido, con interlineado holgado.</p><small>Titillium Web · texto</small></div>
+    <div><p class="num">33M · 85%</p><small>Montserrat SemiBold · números y elementos especiales</small></div>
+  </div>
+  <div class="uso">
+    <button class="wm-btn wm-btn--primary" type="button">Acción principal</button>
+    <button class="wm-btn" type="button">Secundaria</button>
+    <span class="wm-chip">Etiqueta</span><span class="wm-chip">Formato 9:16</span>
+  </div>
 
   <h2>Consultar</h2>
   <div class="grid">
@@ -55,5 +104,5 @@
     <a href="05_ui/wemass.css"><b>wemass.css</b><span>Clases .wm-* de los componentes.</span></a>
   </div>
 </main>
-<footer>© WEMASS. Ver <a class="wm-link" href="https://github.com/wemass-adtech/wemass-design-system/blob/main/NOTICE.md">NOTICE</a> para licencias. Versión 2027.0.6 · 2026-12-15.</footer>
+<footer>© WEMASS. Ver <a class="wm-link" href="https://github.com/wemass-adtech/wemass-design-system/blob/main/NOTICE.md">NOTICE</a> para licencias. Versión 2027.0.7 · 2026-12-15.</footer>
 </body></html>

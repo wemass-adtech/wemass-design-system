@@ -1,6 +1,6 @@
 # SlideLayout
 
-Anatomía de la slide 16:9 de las plantillas PowerPoint, en versión **clara** y **oscura** con la misma estructura. Referencia viva: el mediakit 2027 (no se publica).
+Anatomía de la slide 16:9 de las plantillas PowerPoint, en versión **clara** y **oscura** con la misma estructura. Referencia viva: el mediakit 2027 (no se publica), construido con `08_presentaciones/generador/`.
 
 **Retícula (1920×1080).** Márgenes laterales 86–92 px. Cabecera compacta con filete en y = 76; pie con filete en y = 994. En PowerPoint 13,33″×7,5″.
 

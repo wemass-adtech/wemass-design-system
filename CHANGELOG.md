@@ -1,5 +1,11 @@
 # CHANGELOG · Sistema de diseño WEMASS
 
+## 2027.0.7 — 2026-12-15
+
+- **Generador de presentaciones**: el motor (`motor.js`) queda separado del contenido. El mediakit (`build.js`) pasa a ser solo sus diapositivas; sus tres variantes salen igual que antes. `ejemplo.js` es una presentación de ejemplo de 7 diapositivas con contenido ficticio, en claro y oscuro, que sirve de plantilla. `construir.ps1` acepta `-Contenido <archivo>`.
+- **Repositorio público**: el generador (motor, ejemplo y posproceso, sin el mediakit ni las fotos) se publica en `08_presentaciones/generador/`. Portada con los estilos principales (reglas, paleta, tipografía) y enlaces a la exposición y al catálogo de componentes; `VERSION` y release por versión.
+- `scripts/exportar-publico.py` actualiza el repositorio público de forma incremental.
+
 ## 2027.0.6 — 2026-12-15
 
 - **Corrección** en `wemass.css`: los puntos de control del marco de navegador (`.wm-browser__ctl`) pasan a cuadrados (`radius-full`), como el resto de puntos. Las plataformas deben actualizar su copia.
