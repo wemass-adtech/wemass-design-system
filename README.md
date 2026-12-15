@@ -1,6 +1,6 @@
 # Sistema de diseño WEMASS
 
-Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en tema claro y oscuro. Versión 2027.0.7 (2026-12-15); cambios en [CHANGELOG.md](CHANGELOG.md).
+Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en tema claro y oscuro. Versión 2027.0.8 (2026-12-15); cambios en [CHANGELOG.md](CHANGELOG.md).
 
 **Sitio:** https://wemass-adtech.github.io/wemass-design-system/ · **Para asistentes de IA:** [llms.txt](llms.txt)
 
@@ -16,13 +16,14 @@ Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en te
 | Usar un componente | [01_marca/componentes/](01_marca/componentes/) y [exposición](https://wemass-adtech.github.io/wemass-design-system/05_ui/exposicion.html) |
 | Usar tokens y CSS | [02_tokens/](02_tokens/) y [05_ui/](05_ui/) |
 | Crear una presentación | [08_presentaciones/generador/](08_presentaciones/generador/LEEME.md) |
+| Comprobar que un .pptx es plano (sin sombras) | [scripts/comprobar-pptx.py](scripts/comprobar-pptx.py) |
 | Sincronizar la copia de una plataforma | [scripts/sincronizar-plataforma.py](scripts/sincronizar-plataforma.py) |
 
 ## Versión y estado
 
 | | |
 | --- | --- |
-| Versión actual | **2027.0.7** (2026-12-15), archivo [VERSION](VERSION) |
+| Versión actual | **2027.0.8** (2026-12-15), archivo [VERSION](VERSION) |
 | Qué cambió | [CHANGELOG.md](CHANGELOG.md), la entrada más reciente va arriba |
 | Versiones anteriores | [Releases](https://github.com/wemass-adtech/wemass-design-system/releases), una por versión con su etiqueta `v<versión>` |
 

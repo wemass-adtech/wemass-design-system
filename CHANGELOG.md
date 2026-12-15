@@ -1,5 +1,10 @@
 # CHANGELOG · Sistema de diseño WEMASS
 
+## 2027.0.8 — 2026-12-15
+
+- **Sin sombras en slides, explícito** (`SlideLayout`, `llms.txt`): una prueba con ChatGPT puso sombra en la línea verde y otros elementos porque las librerías de `.pptx` (python-pptx y similares) las heredan del tema. La regla pasa a decirlo y a dar el remedio.
+- **`scripts/comprobar-pptx.py`**: detecta sombras, brillos, esquinas redondeadas y elipses en cualquier `.pptx`, y con `--arreglar` quita las sombras. Comprobado contra un archivo de python-pptx con sombras (reproduce el fallo, lo detecta y el arreglo lo deja plano al abrirlo en PowerPoint). Las v6 del mediakit pasan limpias.
+
 ## 2027.0.7 — 2026-12-15
 
 - **Generador de presentaciones**: el motor (`motor.js`) queda separado del contenido. El mediakit (`build.js`) pasa a ser solo sus diapositivas; sus tres variantes salen igual que antes. `ejemplo.js` es una presentación de ejemplo de 7 diapositivas con contenido ficticio, en claro y oscuro, que sirve de plantilla. `construir.ps1` acepta `-Contenido <archivo>`.

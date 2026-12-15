@@ -34,4 +34,6 @@ Sin PowerPoint puedes ejecutar `node` y después `python transitions.py base.ppt
 
 Crea un archivo como `ejemplo.js`: llama a `crear({ titulo, descriptor, secciones, notas, imagenes })` y usa las funciones que devuelve (`content`, `divider`, `headline`, `iconItem`, `kpi`, `chips`, `gradBlock`, `bleedImage`…). Cada diapositiva es un bloque con su contenido; la maquetación la pone el motor. Las imágenes van en la carpeta que indiques en `imagenes`.
 
+**Antes de entregar cualquier `.pptx`** (hecho con este generador o con otra herramienta), ejecuta `python scripts/comprobar-pptx.py archivo.pptx`: detecta las sombras que las librerías heredan del tema en líneas y formas y las esquinas redondeadas; `--arreglar salida.pptx` quita las sombras.
+
 Reglas que no se saltan: no se inventa contenido, el texto se acorta solo con aviso, sin cajas ni radios, y el verde nunca como texto en tema claro.

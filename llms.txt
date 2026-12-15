@@ -1,8 +1,8 @@
 # WEMASS · Sistema de diseño
 
-> Sistema de diseño de WEMASS (marketplace de publicidad premium): reglas de marca, tokens, componentes web y presentaciones, en tema claro y oscuro. Versión 2027.0.7 (2026-12-15). Si un documento contradice a `09_decisiones/INDICE.md`, manda el índice.
+> Sistema de diseño de WEMASS (marketplace de publicidad premium): reglas de marca, tokens, componentes web y presentaciones, en tema claro y oscuro. Versión 2027.0.8 (2026-12-15). Si un documento contradice a `09_decisiones/INDICE.md`, manda el índice.
 
-Reglas esenciales: verde #A0D618 como único acento y nunca blanco sobre verde; fondos planos; sin radios, sin bordes y sin cajas en el contenido; titulares en Titillium Web Light con una línea verde de 2 px; Titillium Web para el texto y Montserrat para números; tema claro y oscuro con `<html data-theme="light|dark">`. No se inventa contenido: lo que no esté en la referencia se consulta.
+Reglas esenciales: verde #A0D618 como único acento y nunca blanco sobre verde; fondos planos; sin radios, sin sombras (tampoco en líneas ni formas de las slides: las librerías de .pptx las heredan del tema y hay que quitarlas), sin bordes y sin cajas en el contenido; titulares en Titillium Web Light con una línea verde de 2 px; Titillium Web para el texto y Montserrat para números; tema claro y oscuro con `<html data-theme="light|dark">`. No se inventa contenido: lo que no esté en la referencia se consulta.
 
 ## Empieza aquí
 - [Contexto](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/00_CONTEXTO.md): el sistema en un solo archivo, apto para pegar como instrucciones.
@@ -19,6 +19,7 @@ Reglas esenciales: verde #A0D618 como único acento y nunca blanco sobre verde; 
 
 ## Presentaciones
 - [Anatomía de la slide](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/01_marca/componentes/SlideLayout.md): tipos de slide, movimiento y tema claro.
+- [Comprobar un .pptx](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/scripts/comprobar-pptx.py): detecta y quita sombras y esquinas redondeadas; ejecútalo siempre antes de entregar una presentación.
 - [Elementos de slide](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/01_marca/componentes/SlideElements.md): los 17 elementos visuales.
 
 - [Generador de presentaciones](https://github.com/wemass-adtech/wemass-design-system/tree/main/08_presentaciones/generador): motor en Node y presentación de ejemplo; claro y oscuro. Léelo antes de construir un `.pptx`.
