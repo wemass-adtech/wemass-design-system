@@ -6,6 +6,39 @@ Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en te
 
 **Ver el estilo:** [Tokens y componentes](https://wemass-adtech.github.io/wemass-design-system/05_ui/exposicion.html) · [Catálogo de componentes](https://wemass-adtech.github.io/wemass-design-system/05_ui/componentes.html) · [Página principal](https://wemass-adtech.github.io/wemass-design-system/)
 
+## Ficha
+
+**Versión pública del sistema de diseño, pensada para usarse con asistentes de IA (LLM).** Se genera desde la base privada de WEMASS, así que los cambios no se hacen aquí.
+
+- **URL:** [wemass-adtech.github.io/wemass-design-system/](https://wemass-adtech.github.io/wemass-design-system/) · [llms.txt](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/llms.txt)
+- **Tipo:** Librería y web estática
+- **Estado:** En uso
+- **Responsable:** Maxx
+- **Actualizado:** 16/12/2026
+
+## Features
+
+### Para asistentes de IA
+- `llms.txt` con las reglas esenciales y enlaces a cada archivo
+- `00_CONTEXTO.md` para pegar en un proyecto
+
+### Sistema
+- Brand book, 41 fichas de componentes y catálogo visual
+- Tokens (JSON y CSS) en tema claro y oscuro
+- CSS y JS de interfaz, iconos Lucide, logos y tipografías
+
+### Utilidades
+- Generador de presentaciones (motor y ejemplo) y comprobador de `.pptx`
+- Sincronización de la copia `ds/` de cada plataforma
+- Versiones con CHANGELOG y releases
+
+## Stack
+
+- **Interfaz:** HTML, CSS y JavaScript sin framework
+- **Tokens:** JSON y variables CSS
+- **Presentaciones:** Node, Python y PowerShell
+- **Publicación:** GitHub Pages
+
 ## Por dónde empezar
 
 | Si vas a… | Lee |
