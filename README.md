@@ -11,6 +11,8 @@ Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en te
 **Versión pública del sistema de diseño, pensada para usarse con asistentes de IA (LLM).** Se genera desde la base privada de WEMASS, así que los cambios no se hacen aquí.
 
 - **URL:** [wemass-adtech.github.io/wemass-design-system/](https://wemass-adtech.github.io/wemass-design-system/) · [llms.txt](https://raw.githubusercontent.com/wemass-adtech/wemass-design-system/main/llms.txt)
+- **Versión:** 2027.0.8
+- **Changelog:** [Ver cambios](https://github.com/wemass-adtech/wemass-design-system/blob/main/CHANGELOG.md)
 - **Tipo:** Librería y web estática
 - **Estado:** En uso
 - **Responsable:** Maxx
