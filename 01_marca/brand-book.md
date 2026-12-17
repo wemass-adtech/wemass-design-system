@@ -52,7 +52,7 @@ La tipografía organiza la página, el contenido va sin cromo, todo es plano y e
 | `ink-muted` | #59666D | #A9B4BC | texto menos relevante: entradillas, meta, ayudas |
 | `border` / `divider` / `border-strong` | #DFE5E2 / #D4DAD7 / #7E888F | #22384A / #2E4352 / #7D8B95 | filetes y controles |
 | `accent` + `on-accent` | verde + #24333D | verde + #24333D | línea, acción principal, marcadores |
-| `accent-text` | #6E9310 | `brand-green` | verde como texto (en claro, solo desde 24 px) |
+| `accent-text` | `ink` | `brand-green` | verde como texto solo en oscuro; en claro, tinta con marca verde (D-42) |
 | `ghost` | #ECF0ED | #0C2236 | texto gigante de fondo |
 | `glow` / `shade` | verde / tinta 22 % | verde / negro 60 % | brillo y sombra solo al pasar o enfocar |
 | `code-*` | — | — | colores de sintaxis en bloques de código |
@@ -60,7 +60,7 @@ La tipografía organiza la página, el contenido va sin cromo, todo es plano y e
 
 Reglas:
 - El fondo es siempre plano: `bg`, nunca blanco puro y nunca una imagen. Como textura solo se admite el texto gigante (`ghost`). En slides, la imagen de apoyo a sangre (D-39) no es fondo: ocupa su lado y se funde con `bg`.
-- **Verde en tema claro.** Nunca como texto de menos de 24 px, tampoco en estados de interfaz (menú, enlace activo, pestañas): ahí va tinta. Frase destacada: marcador verde bajo el texto en tinta. Enlaces: tinta con subrayado verde de 2 px. Métricas: tinta con guion verde. Iconos en `brand-green`, siempre junto a texto.
+- **Verde en tema claro.** Nunca como texto, a ningún tamaño (D-42; el antiguo #6E9310 queda deprecado), tampoco en estados de interfaz (menú, enlace activo, pestañas): ahí va tinta. Frase destacada: marcador verde bajo el texto en tinta. Enlaces: tinta con subrayado verde de 2 px. Métricas: tinta con guion verde. Iconos en `brand-green`, siempre junto a texto.
 - **Verde en tema oscuro.** `brand-green` sirve también como texto (≥9:1).
 - Sobre `accent` el texto es `on-accent`, nunca blanco. Sobre `zone-safe`, `zone-on`.
 - `zone-safe` es exclusivo de las guías técnicas de skins.
@@ -73,7 +73,7 @@ Reglas:
   - Titulares en **Light**, siempre más grandes que si fueran en negrita: `hero` 96 (interlineado 0,95, tracking −0,03 em), `h1` 60, `h2` 40, título de slide 84 a 1920. Negrita solo en títulos cortos, etiquetas y botones.
   - Texto: `lead` 21, `body-lg` 18, `body` 16, `body-sm` 14, `chip` 13, `caption` 12.
   - Interfaz y meta: `eyebrow` 13 bold +0,15 em, `meta` 12 +0,15 em, botones 15.
-- **Montserrat** (`numeric`): números y elementos especiales. Cifras clave (`kpi`), números de índice (`index-num`), placas numeradas y número de página (`num-label`), contadores y recuentos, metadatos técnicos («ZIP · 3,6 MB») y tags técnicos (`VAST`, `1x1`). Nunca en párrafos ni en titulares de texto.
+- **Montserrat** (`numeric`): números y elementos especiales. Cifras clave (`kpi`), números de índice (`index-num`), placas numeradas y número de página (`num-label`), contadores y recuentos, metadatos técnicos («ZIP · 3,6 MB») y tags técnicos (`VAST`, `1x1`). Nunca en párrafos ni en titulares de texto, y nunca en cursiva. En una cifra, el número va en `ink` y el signo (+, >) en `accent-text` (D-48).
 - **Monoespaciada** (`mono`): solo en código, con los colores `code-*`.
 - **Clases**: cada estilo se aplica con `.wm-type-<estilo>` (`.wm-type-hero`, `.wm-type-lead`, `.wm-type-tag`…). No hay clases genéricas.
 - Mayúsculas solo en `eyebrow`, `meta` y tags.
@@ -83,8 +83,8 @@ Reglas:
 ## Elementos gráficos
 
 - **Línea verde** (`line-accent`, 2 px; 1,5 pt en slides): la seña de identidad.
-  - Bajo cada titular: subraya todo el titular, hasta el final de su línea más larga, y arranca en el **corte izquierdo de la página**. Va a ~0,3 em bajo la línea base de la última línea. El titular se ancla por abajo: si crece, crece hacia arriba y nunca pisa la línea.
-  - Bajo cada imagen, captura y tarjeta plana. Excepción: la imagen de apoyo a sangre de las slides (D-39) va sin línea.
+  - Bajo cada titular: subraya todo el titular, hasta el final de su línea más larga, y arranca en el **corte izquierdo de la página**. Va detrás del texto, con su borde superior a 1 px bajo el trazo más bajo de las letras (posición por defecto; D-43). El titular se ancla por abajo: si crece, crece hacia arriba y nunca pisa la línea.
+  - Bajo cada tarjeta plana, nunca bajo una imagen o captura (D-43).
   - Siempre trazo sólido del mismo grosor de punta a punta.
 - **Barra corta** (28×3 px) delante de antetítulos y métricas; **barra de la E** (36×10 px) sobre el claim; **barra de 3 px** bajo el elemento activo de la navegación.
 - **Sin radios.** Todo es recto: bloques, botones, campos, chips, marcos, puntos de estado, nodos y viñetas. Las viñetas son siempre cuadradas, en `accent`, sin sombra y alineadas con la primera línea del texto (D-40). Excepción: el arte de canales de terceros conserva su forma original (circular si el arte lo es).
@@ -111,7 +111,7 @@ Sombras: en reposo, solo `shadow-md` para lo que flota (desplegables, menús). B
 
 ## Maquetación
 
-- **Slides (1920×1080).** Márgenes laterales 86–92 px. Cabecera compacta de ~75 px: logotipo de 140 px, filete vertical, descriptor y, a la derecha, la meta con el número de página («PRODUCTO · 5»); filete inferior en y = 76. Titular de contenido en Light 84 px a **una línea** (si no cabe, se acorta), con su línea verde. Pie con filete en y = 994 y solo la SlideNav centrada: 56 px entre secciones, sin partir palabras, la actual en tinta con la barra verde de 3 px. Portada y cierre, sin cabecera ni pie. La línea del titular va a ~0,3 em de la línea base (D-39). El contenido se centra en vertical entre el bloque titular y el pie; las notas al pie se quedan pegadas al pie.
+- **Slides (1920×1080).** Márgenes laterales 86–92 px. Cabecera compacta de ~75 px: logotipo de 140 px, filete vertical, descriptor y, a la derecha, la sección de la slide en verde; filete inferior en y = 76. Titular de contenido en Light 84 px a **una línea** (si no cabe, se acorta), con su línea verde. Pie con filete en y = 994, la SlideNav centrada y el **número de página abajo a la derecha**, en todas las slides numeradas; portada y cierre, sin número (D-44): 56 px entre secciones, sin partir palabras, la actual en tinta con la barra verde de 3 px. Portada y cierre, sin cabecera ni pie. La línea del titular va detrás del texto, con su borde superior a 1 px bajo el trazo más bajo de las letras (posición por defecto; D-43). El contenido se centra en vertical entre el bloque titular y el pie; las notas al pie se quedan pegadas al pie.
 - **Showroom de formato.** Columna de texto a la izquierda (antetítulo → titular `hero` con su línea → entradilla → chips → claim) y la pieza grande a la derecha en un BrowserFrame plano.
 - **Web.** Contenedor de 1748 px; columna de texto 4/12 y pieza 8/12; por debajo de 900 px se apila. La página recorta el desborde horizontal para que la línea del titular pueda nacer en el borde.
 - **Documentación.** Menú lateral por sección (SideNav), fichas de formato con orden fijo (FormatSheet), tarjetas de navegación en portadas (NavCard), pivot fijo para saltar entre secciones de una página.
@@ -156,7 +156,7 @@ En pantalla, **todo elemento con el que se puede interactuar responde a pasar el
 
 ## Imágenes
 
-- Capturas y maquetas dentro de un BrowserFrame plano, con la línea verde debajo.
+- Capturas y maquetas dentro de un BrowserFrame plano, sin línea verde debajo: ninguna imagen lleva línea (D-43); si va en tarjeta, la línea es de la tarjeta entera.
 - **Imagen de apoyo en slides** (D-39): la imagen que acompaña al contenido sin ser un objeto concreto (portada, divisorias, imagen lateral) va **a sangre**: de arriba abajo y hasta el borde de su lado, **sin línea verde**, detrás de todo. Un degradado de `bg` por encima la funde con la página por el lado del contenido; con cabecera y pie, también arriba (por debajo del bloque titular) y abajo, para que el marco quede sobre fondo liso. Las imágenes dentro de tarjetas (formato, catálogo) siguen con su marco y su línea.
 - En documentación, las skins se muestran a todo el ancho (1920×1000) y el resto de piezas a su tamaño real.
 - El arte de las campañas de ejemplo no forma parte de la paleta de marca.

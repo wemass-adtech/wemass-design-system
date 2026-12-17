@@ -7,7 +7,7 @@ Bloque de titular: antetítulo, titular grande en Light con la línea verde deba
 **Línea.** Todo titular `wm-hero` y `wm-headline` lleva la línea verde de 2 px:
 - subraya todo el titular, hasta el final de su línea más larga (el titular toma el ancho de su texto);
 - arranca en el **corte izquierdo de la página**, no en el margen;
-- va a ~0,3 em bajo la línea base de la última línea, por debajo de los descendentes.
+- va detrás del texto, con su borde superior a 1 px bajo el trazo más bajo de la última línea (la «g» baja 0,237 em bajo la línea base en Titillium Light). Es la posición por defecto (D-43).
 La página recorta el desborde horizontal (`overflow-x: clip`).
 
 **En slides.** El titular se ancla por abajo: si pasa a dos líneas crece hacia arriba y no pisa la línea. En slides de contenido, el titular cabe en una línea; si no, se acorta. En PowerPoint la línea es un trazo de 1,5 pt.

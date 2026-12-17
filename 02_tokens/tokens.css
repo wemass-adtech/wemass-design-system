@@ -43,8 +43,8 @@
   --on-accent: var(--showroom-ink);
   --accent-subtle: var(--brand-green-light);
   --on-accent-subtle: var(--showroom-ink);
-  --accent-text: #6E9310;
-  --focus: #6E9310;
+  --accent-text: var(--ink);
+  --focus: var(--ink);
   --danger: #B42318;
   --warning: #8A5300;
   --info: #1F5FA8;
@@ -95,7 +95,7 @@
   --accent-hover: #B7E051;
   --on-accent: var(--showroom-ink);
   --accent-subtle: #213923;
-  --on-accent-subtle: var(--brand-green-light);
+  --on-accent-subtle: var(--ink);
   --accent-text: var(--brand-green);
   --focus: var(--brand-green);
   --danger: #FF8A7A;

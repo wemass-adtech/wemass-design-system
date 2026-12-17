@@ -25,6 +25,7 @@ def back(x):
     return x[:i] + ''.join(moved) + x[i:]
 
 def center(x):
+    if 'name="!!side"' in x: return x, 0   # titular a la izquierda: el contenido ya va colocado
     shapes = [(m.group(0), _info(m.group(0))) for m in SHAPE.finditer(x)]
     shapes = [(t, i) for t, i in shapes if i]
     title = [i for _, i in shapes if i[0] in TITLE]

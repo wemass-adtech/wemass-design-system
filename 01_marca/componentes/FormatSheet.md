@@ -18,6 +18,6 @@ Las secciones 3 a 7 son las entradas del pivot fijo de la página (Pivot).
 **Qué enviar.** Título en Light de 30 px. Convención de listas:
 - **Lista numerada**: opciones, se elige una.
 - **Lista con viñetas**: se envía todo.
-Las cifras de la lista numerada van en Montserrat, en `accent-text`.
+Las cifras de la lista numerada van en Montserrat, en `accent-text` (en claro, tinta).
 
 **Lo que aporta el consumidor.** `.wm-versions` con un `section.wm-versions__item` por versión (`h3.wm-versions__title`), y `section.wm-send` con `h2.wm-send__title` y la lista.

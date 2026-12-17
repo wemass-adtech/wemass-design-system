@@ -1,6 +1,6 @@
 # Sistema de diseño WEMASS
 
-Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en tema claro y oscuro. Versión 2027.0.8 (2026-12-15); cambios en [CHANGELOG.md](CHANGELOG.md).
+Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en tema claro y oscuro. Versión 2027.0.9 (2026-12-17); cambios en [CHANGELOG.md](CHANGELOG.md).
 
 **Sitio:** https://wemass-adtech.github.io/wemass-design-system/ · **Para asistentes de IA:** [llms.txt](llms.txt)
 
@@ -58,7 +58,7 @@ Reglas de marca, tokens, CSS, componentes, logos y tipografías de WEMASS, en te
 
 | | |
 | --- | --- |
-| Versión actual | **2027.0.8** (2026-12-15), archivo [VERSION](VERSION) |
+| Versión actual | **2027.0.9** (2026-12-17), archivo [VERSION](VERSION) |
 | Qué cambió | [CHANGELOG.md](CHANGELOG.md), la entrada más reciente va arriba |
 | Versiones anteriores | [Releases](https://github.com/wemass-adtech/wemass-design-system/releases), una por versión con su etiqueta `v<versión>` |
 

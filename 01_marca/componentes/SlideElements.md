@@ -1,28 +1,34 @@
 # SlideElements
 
-Los 17 elementos visuales de las slides del mediakit 2027 (v6, claro y oscuro). Son piezas de PowerPoint construidas por el generador de `08_presentaciones/generador/`; no son clases de `wemass.css`. Los recortes del mediakit no se publican; se describen en `05_ui/exposicion.html`. Reglas generales en [SlideLayout](SlideLayout.md), D-38, D-39 y D-40.
+Los elementos visuales y las maquetas de slide del mediakit 2027 (**v7**, claro y oscuro). Son piezas de PowerPoint construidas por el generador de `08_presentaciones/generador/`; no son clases de `wemass.css`. Los recortes del mediakit no se publican; se describen en `05_ui/exposicion.html`. Reglas generales en [SlideLayout](SlideLayout.md), D-38, D-39 y D-40.
 
-Todos los colores salen de `02_tokens/tokens.json` por el tema; el generador no escribe colores propios salvo los halos de fondo. Los números de slide son los de la v6.
+Todos los colores salen de `02_tokens/tokens.json` por el tema; el generador no escribe colores propios salvo los halos de fondo. Los números de slide son los de la v7.
 
 | Elemento | Recorte | Slide | Tokens y reglas | En el generador |
 |---|---|---|---|---|
-| **Portada** | `portada` | 1 | Sin cabecera ni pie. Titular Light, eyebrow, entradilla en `ink-muted`; imagen a la derecha fundida solo por la izquierda; `ghost` de fondo | primera slide de `build.js` (eyebrow, titular); `bleedImage` |
-| **Divisoria** | `divisoria` | 6 | Número gigante (`ghost`) con transparencia, titular con línea verde, cifras clave, imagen lateral, pie con secciones | `divider` |
-| **Imagen de apoyo a sangre** (D-39) | `imagen-a-sangre` | 9 | De arriba abajo y hasta el borde, sin línea verde y detrás de todo; se funde con `bg` por el lado del contenido y, con cabecera y pie, arriba y abajo | `bleedImage` |
-| **Cabecera y bloque titular** | `cabecera-titular` | 3 | Logotipo, filete vertical y descriptor; meta con página a la derecha. Titular Light a una línea con la línea verde a ~0,3 em; entradilla en `ink-muted` | `chrome`, `headline`, `eyebrow` |
-| **Pie con SlideNav** | `pie-navegacion` | 3 | Secciones centradas; la actual en `ink` con barra verde de 3 px | `chrome` |
-| **Entrada con icono** | `fila-iconos` | 3 | Icono en cuadrado con `gradient` (D-38) junto al título; texto en `ink-muted`. Columnas sin caja | `iconTile`, `iconItem` |
-| **Cifras sobre eje** | `cifras-eje` | 8 | Eje con nodos cuadrados `accent`; cifra en Montserrat (`kpi`), etiqueta en `meta`, descripción y fuente en cursiva | `station`, `kpi` |
-| **Pastillas de atributo** | `pastillas` | 16 | Relleno `gradient`, texto `on-gradient`; rectas y sin borde (D-40) | `chip`, `chips`, `kicker` |
-| **Bloque destacado en degradado** (D-38) | `bloque-degradado` | 11 | Todo el bloque en `gradient`, texto `on-gradient`. Uno por fila o grupo | `gradBlock` |
-| **Barra destacada en verde** | `barra-destacada` | 5 | Fondo `accent`, texto `on-accent` (nunca blanco), mayúsculas con tracking | cuerpo de la slide 5 |
-| **Tarjeta de formato con «Exclusivo»** | `tarjetas-formato` | 18 | Superficie `surface` sin borde; imagen a ras con línea verde debajo; etiqueta «Exclusivo» sobre `accent`; W+ sin bloque; métricas en mayúsculas | `imageSlot`, `chip` |
-| **Matriz de soluciones con leyenda** | `matriz` | 15 | Categorías por color (base, novedad, estrategias, estudios) con leyenda arriba; texto en `ink` | `CAT` (slide 15) |
-| **Tarjeta con pack** | `tarjetas-pack` | 24 | Imagen a ras, número con icono, chips de canal y un bloque `accent` «Pack 2027» por tarjeta | `imageSlot`, `chips` |
-| **Línea destacada «Medimos»** | `barra-medimos` | 27 | Barra `accent` a la izquierda; frase en `ink`, primera palabra en SemiBold | cuerpo de la slide 27 |
-| **Fila de imágenes con línea verde** | `marcos-imagen` | 7 | Imágenes a ras, cada una con su línea verde debajo y su entrada con icono | `imageSlot`, `iconItem` |
-| **Tarjetas planas de oferta** | `tarjetas-modo` | 5 | `surface` sin borde ni radio; etiqueta, título con icono y texto en `ink-muted` | cuerpo de la slide 5 |
-| **Pasos numerados sobre eje** | `pasos-numerados` | 13 | Numeral Montserrat bajo eje con nodos cuadrados `accent`; título en mayúsculas, texto en `ink-muted` | `station`, `hline` (slides 8 y 13) |
+| **Cabecera y bloque titular** | `cabecera-titular` | 2 | Logotipo, filete vertical y descriptor; a la derecha, la sección de la slide en `accentText` con viñeta. Titular Light a una línea con la línea verde detrás, a 1 px bajo el trazo más bajo (D-43); entradilla en `ink-muted`. Sin antetítulo sobre el titular | `chrome`, `headline`, `content` |
+| **Pie con SlideNav** | `pie-navegacion` | 2 | Secciones centradas, la actual en `ink` con barra verde de 3 px; número de página abajo a la derecha | `chrome` |
+| **Lista numerada** | `lista-numerada` | 2 | Número grande en Montserrat y `accentText`, título SemiBold, texto en `ink-muted`; filete `divider` entre filas | cuerpo de la slide 2 |
+| **Columnas centradas** | `columnas-centradas` | 4 | Icono suelto en `ink` (sin cuadrado), palabra en Light grande, texto centrado; frase final en `accentText` | cuerpo de la slide 4 |
+| **Dos columnas** | `dos-columnas` | 5 | Izquierda y derecha separadas por un filete vertical; etiquetas en `accentText`; recuadro final con línea `accent` y sin relleno | `iconText`, `vline`, `chip` |
+| **Fotos con rótulo** | `fotos-rotulo` | 7 | Fotos a ras con velo inferior y el texto encima; sin iconos en la misma slide | `imageSlot` (`shade`) |
+| **Cifras sobre eje** | `cifras-eje` | 8 | Eje con nodos cuadrados `accent`; icono pequeño en `ink`, cifra Montserrat (`kpi`) con su barra, etiqueta en `meta`, fuente en cursiva | `station`, `kpi` |
+| **Proceso con flechas** | `proceso-flechas` | 13 | Eje con nodos, numeral Montserrat y flecha `accent` entre fases | `station`, `icon` |
+| **Cifras y pastillas** | `cifras-pastillas` | 16 | Pastillas en `gradient` (D-40), cifras clave y puntos sin icono | `kicker`, `kpi`, `iconItem` |
+| **Matriz de soluciones** | `matriz` | 15 | Categorías por color con leyenda arriba; texto en `ink` | `CAT` (slide 15) |
+| **Tarjetas de catálogo** | `tarjetas-catalogo` | 17 | Imagen a ras, la línea verde bajo la tarjeta entera, no bajo la imagen | `panel`, `crop`, `hline` |
+| **Tarjeta de formato exclusivo** | `tarjetas-formato` | 18 | Como la de catálogo; W+ en cuadrado `accent` montado en la esquina de la imagen; métricas en mayúsculas | `panel`, `rect`, `hline` |
+| **Posts de social** | `posts-social` | 20 | Capturas reales del feed agrupadas por editor, con filete `divider` bajo el grupo | `addImage` |
+| **Tarjetas de estrategia** | `tarjetas-estrategia` | 24 | Imagen a ras, número en cuadrado `accent`, pastillas planas en `surface-strong` y «Pack 2027» como texto en `accentText`, sin caja | `imageSlot`, `rect`, `measure` |
+| **Hoy → 2027** | `hoy-2027` | 25 | Dos columnas con flecha; mix y pack como texto, sin iconos ni bloque; línea «Medimos» como texto bajo un filete, sin caja ni barra lateral | cuerpo de las slides 25–28 |
+| **Mockup de dispositivos** | `mockup-dispositivos` | 30 | TV, portátil y móvil planos con piezas reales y rótulo «Ilustrativo»; la línea baja al pie | slide 30 |
+
+## Maquetas
+
+Slides completas por tipo, en la subcarpeta `maquetas/` de los recortes: portada (1), lista (2), tres columnas (4), dos columnas (5), portadilla (6), fotos y pasos (7), cifras (8), cuadrantes (10), proceso (13), matriz (15), producto (16), catálogo (17), social (20), estrategias (24), hoy → 2027 (25) y cierre (30).
+
+- **Portada y cierre**: sin cabecera ni pie; la línea verde no va bajo el titular, baja al pie a todo lo ancho.
+- **Portadilla**: sin foto ni antetítulo; «SECCIÓN n» arriba a la derecha; número gigante en Montserrat con transparencia; titular sin línea; cifras clave.
 
 ## Reglas comunes
 
@@ -30,7 +36,12 @@ Todos los colores salen de `02_tokens/tokens.json` por el tema; el generador no 
 - Viñetas y nodos, cuadrados y en `accent`.
 - El verde no se usa como texto en tema claro: va en `ink` (`accentText` en el generador).
 - El texto sobre `gradient` es `on-gradient` en los dos temas.
-- Una imagen dentro de una tarjeta va a ras; la imagen de apoyo a sangre no lleva línea.
+- Una imagen dentro de una tarjeta va a ras y la línea verde va bajo la tarjeta entera; nunca bajo una imagen.
+- Si hay fotos, no hay iconos en la misma slide; pocos iconos en general, y sueltos en `ink` mejor que en cuadrado.
+- Sin barra lateral verde en ningún bloque: el texto destacado va sin caja, con un filete encima si hace falta separarlo.
+- Sin bloques grandes en degradado: el mensaje destacado va en texto (`ink` o `accentText`).
+- Titulares sin punto final.
+- Imágenes de apoyo, solo si aportan; desde la v7 el mediakit no lleva ninguna.
 
 ## Lo que no cubre
 

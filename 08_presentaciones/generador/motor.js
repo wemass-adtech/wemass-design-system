@@ -52,10 +52,11 @@ async function makeBackgrounds() {
     divider: [[420, 780, 760, `#${G2}`, 0.42], [900, 120, 1050, `#${G1}`, 0.42]],
     cover: [[1420, 380, 1050, `#${G1}`, 0.52], [200, 1060, 640, `#${G2}`, 0.34]],
   })) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><defs>${halos.map(([cx, cy, r, c, o], i) => halo('h' + i, cx, cy, r, c, LIGHT ? o * 0.16 : o)).join('')}`
-      + halo('top', 960, -220, 1200, LIGHT ? '#FFFFFF' : '#12305A', 0.75)
+    // oscuro (v9): base rozando el negro; los halos azul y morado se quedan como matiz
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><defs>${halos.map(([cx, cy, r, c, o], i) => halo('h' + i, cx, cy, r, c, LIGHT ? o * 0.16 : o * 0.45)).join('')}`
+      + halo('top', 960, -220, 1200, LIGHT ? '#FFFFFF' : '#0B1A3A', LIGHT ? 0.75 : 0.4)
       + '</defs>'
-      + `<rect width="1920" height="1080" fill="#${T.bg}"/><rect width="1920" height="1080" fill="url(#top)"/>`
+      + `<rect width="1920" height="1080" fill="#${LIGHT ? T.bg : '05060E'}"/><rect width="1920" height="1080" fill="url(#top)"/>`
       + halos.map((h, i) => `<rect width="1920" height="1080" fill="url(#h${i})"/>`).join('')
       + '</svg>';
     BGS[kind] = 'image/png;base64,' + (await sharp(Buffer.from(svg)).png().toBuffer()).toString('base64');
@@ -124,7 +125,8 @@ const LOGO = { path: path.join(DS, '03_logos/svg/wemass-' + (LIGHT ? 'fondosclar
 const WPLUS = { path: path.join(DS, '03_iconos-marca/svg/W+' + (LIGHT ? 'fondosclaros' : 'fondososcuros') + '.svg'), r: 457.14 / 252.69 };
 const logo = (s, x, y, w) => s.addImage({ path: LOGO.path, x, y, w, h: w / LOGO.r, altText: 'WEMASS' });
 // Titillium Web Light: ascendente 1,133 em, descendente 0,388 em, altura de mayúscula 0,695 em
-const LINE_EM = 0.3;  // brand book: la línea va ~0,3 em bajo la línea base
+const DESC_GLYPH = 0.237;  // trazo más bajo (la «g») de Titillium Web Light, en em, medido en el TTF
+const LINE_GAP = 1 * PX;  // la línea arranca 1 px por debajo de ese trazo (posición por defecto)
 const FM = { desc: 0.388, cap: 0.695 };
 // Degradado azul-púrpura de los cuadros de icono: experimental, aún no es token del sistema
 const GRAD = 'wm-x-grad';
@@ -149,11 +151,11 @@ function eyebrow(s, text, x, y, color = T.muted) {
 // Si el titular no cabe en una línea, baja el cuerpo hasta minPt en vez de reescribir el texto.
 // La línea se llama !!line para que Transformar la lleve de un titular al siguiente.
 // words: titular de varias líneas (portada y cierre) que emerge línea a línea, de abajo arriba.
-function headline(s, text, { x = M, base, pt = 42, minPt = 31, color = T.ink, w = W - 2 * M, words = false }) {
+function headline(s, text, { x = M, base, pt = 42, minPt = 31, color = T.ink, w = W - 2 * M, words = false, line = true, lineAt = null, lastColor = null }) {
   const lines = text.split('\n').length;
   const parts = lines === 1 && text.includes('WEMASS') ? text.split('WEMASS') : null;
   const width = p => {
-    if (!parts) return measure(text, F.light, p);
+    if (!parts) return Math.max(...text.split('\n').map(l => measure(l, F.light, p)));
     const sp = 0.22 * p / 72;
     return measure(parts[0] || ' ', F.light, p) * !!parts[0] + FM.cap * p / 72 * LOGO.r + measure(parts[1] || ' ', F.light, p) * !!parts[1] + sp * 0.4;
   };
@@ -162,8 +164,17 @@ function headline(s, text, { x = M, base, pt = 42, minPt = 31, color = T.ink, w 
   if (tw > w) throw new Error(`Titular demasiado largo (${tw.toFixed(2)}″ > ${w.toFixed(2)}″): ${text}`);
   const lh = pt / 72 * 1.2;
   const box = { y: base - lh * lines, h: lh * lines, fontSize: pt, color, valign: 'bottom', lineSpacingMultiple: 0.95, fit: 'none', wrap: false };
-  const prevTag = s._tag; s._tag = words ? 'anim-title-l' : 'anim-title';
-  if (!parts) txt(s, text, { x, w, ...box });
+  const prevTag = s._tag;
+  // la línea se dibuja antes que el texto para quedar detrás; su borde superior va 1 px bajo el trazo más bajo
+  s._tag = '!!line';
+  const lineY = base - (FM.desc - DESC_GLYPH) * pt / 72 + LINE_GAP + LINE / 144;
+  // portada, portadillas y cierre van sin línea bajo el titular: la línea se aparca a ancho casi nulo o baja al pie (lineAt)
+  if (lineAt) hline(s, -0.08, lineAt, W - M + 0.08); else hline(s, 0, lineY, line ? x + tw : 0.01);
+  s._tag = words ? 'anim-title-l' : 'anim-title';
+  if (!parts && lastColor) {   // la última línea en otro color (portada: acento en oscuro)
+    const ls = text.split('\n');
+    txt(s, ls.map((l, i) => ({ text: l, options: i < ls.length - 1 ? { breakLine: true } : { color: lastColor } })), { x, w, ...box });
+  } else if (!parts) txt(s, text, { x, w, ...box });
   else {
     let cx = x;
     if (parts[0]) { const pw = measure(parts[0], F.light, pt); txt(s, parts[0], { x: cx, w: pw + 0.3, ...box }); cx += pw; }
@@ -171,9 +182,6 @@ function headline(s, text, { x = M, base, pt = 42, minPt = 31, color = T.ink, w 
     logo(s, cx, baseline - lh2, lw); cx += lw;
     if (parts[1]) txt(s, parts[1], { x: cx, w: measure(parts[1], F.light, pt) + 0.3, ...box });
   }
-  s._tag = '!!line';
-  const lineY = base - (FM.desc - LINE_EM) * pt / 72;
-  hline(s, 0, lineY, x + tw);
   s._tag = prevTag;
   // dy: cuánto sube la línea respecto a la posición antigua; lo que va debajo del titular sube lo mismo
   return { pt, top: base - lh * lines, lineY, dy: lineY - (base + pt / 72 * 0.18) };
@@ -181,7 +189,8 @@ function headline(s, text, { x = M, base, pt = 42, minPt = 31, color = T.ink, w 
 
 // línea separadora: solo cuando los bloques no tienen contenedor
 const sep = (...a) => { if (!TECH || OPEN) hline(...a); };
-const vline = (s, x, y, h) => rect(s, x, y, 0.01, h, T.divider);
+// línea (no rectángulo): así Transformar no la empareja con el guion del antetítulo de la portada
+const vline = (s, x, y, h) => s.addShape(pres.shapes.LINE, { x, y, w: 0, h, line: { color: T.divider, width: 0.75 } });
 const station = (s, x, y) => rect(s, x, y - 0.06, 0.12, 0.12, T.accent);   // estación cuadrada sobre el hilo verde
 
 // Mensaje secundario importante: texto con la línea verde que nace en el borde izquierdo
@@ -284,14 +293,19 @@ async function bleedImage(s, side, edge, file, hint, { fade = 1.4, chrome = true
 }
 
 // Imagen dentro de una tarjeta (no es de apoyo): marco plano con la línea verde debajo
-async function imageSlot(s, x, y, w, h, file, hint) {
-  s.addImage({ data: await crop(file, w / h), x, y, w, h, altText: hint, objectName: TECH ? 'c' : 'kb-img' });
+// shade: oscurece la mitad de abajo para poner texto encima
+// fija: imagen de contenido (sin zoom ni máscaras), se mueve con el centrado como el texto
+async function imageSlot(s, x, y, w, h, file, hint, { shade = false, fija = TECH } = {}) {
+  let data = await crop(file, w / h);
+  if (shade) {
+    const img = Buffer.from(data.split(',')[1], 'base64'), { width, height } = await sharp(img).metadata();
+    const veil = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0.35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.72"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
+    data = 'image/jpeg;base64,' + (await sharp(img).composite([{ input: Buffer.from(veil) }]).jpeg({ quality: 86 }).toBuffer()).toString('base64');
+  }
+  s.addImage({ data, x, y, w, h, altText: hint, objectName: fija ? 'c' : 'kb-img' });
   const b = 0.15;  // margen de la máscara: cubre el 4 % de zoom en huecos de hasta 7,5″
   for (const [mx, my, mw, mh] of [[x - b, y - b, w + 2 * b, b], [x - b, y + h, w + 2 * b, b], [x - b, y, b, h], [x + w, y, b, h]])
-    if (!TECH) s.addShape(pres.shapes.RECTANGLE, { x: mx, y: my, w: mw, h: mh, fill: { color: T.bg }, line: { type: 'none' }, objectName: 'mask' });
-  const prev = s._tag; s._tag = TECH ? 'c' : 'kb-frame';
-  hline(s, x, y + h, w, T.accent, 1.5);
-  s._tag = prev;
+    if (!fija) s.addShape(pres.shapes.RECTANGLE, { x: mx, y: my, w: mw, h: mh, fill: { color: T.bg }, line: { type: 'none' }, objectName: 'mask' });
 }
 
 // Conector fino entre dos puntos (gris: la línea verde nunca va en diagonal ni en vertical)
@@ -301,7 +315,8 @@ function link(s, x1, y1, x2, y2) {
 }
 
 function kpi(s, value, label, x, y, w = 2.4, pt = 34) {
-  txt(s, value, { x, y, w, h: pt / 72 * 1.15, fontFace: F.num, fontSize: pt, color: T.accentText });
+  const [, sg, num] = /^([+<>~±]*)(.*)$/.exec(value);   // cifra en blanco/tinta; el signo (+, >) en acento
+  txt(s, sg ? [{ text: sg, options: { color: T.accentText } }, { text: num }] : value, { x, y, w, h: pt / 72 * 1.15, fontFace: F.num, fontSize: pt, color: T.ink });
   const yb = y + pt / 72 * 1.2;
   rect(s, x, yb, 28 * PX, 3 * PX, T.accent);
   txt(s, label, { x, y: yb + 0.1, w, h: 0.2, fontFace: F.semi, fontSize: pt > 40 ? 11 : 9, charSpacing: 1.2 });
@@ -309,13 +324,13 @@ function kpi(s, value, label, x, y, w = 2.4, pt = 34) {
 }
 
 // Cabecera compacta y pie con SlideNav
-function chrome(s, sec, n, kind = 'content') {
+function chrome(s, sec, n, kind = 'content', meta = SECTIONS[sec]) {
   background(s, kind);
   logo(s, M, 0.2, 0.972);
   vline(s, M + 1.1, 0.18, 0.2);
   txt(s, CFG.descriptor, { x: M + 1.22, y: 0.2, w: 3, h: 0.16, fontFace: F.semi, fontSize: 8, charSpacing: 1.2, color: T.muted, valign: 'middle' });
-  const meta = `${SECTIONS[sec]} · ${n}`;
-  txt(s, [bullet(), { text: meta }], { x: W - M - 4, y: 0.2, w: 4, h: 0.16, fontFace: F.semi, fontSize: 8, charSpacing: 1.2, color: T.muted, align: 'right', valign: 'middle' });
+  txt(s, [bullet(), { text: meta }], { x: W - M - 6, y: 0.2, w: 6, h: 0.16, fontFace: F.semi, fontSize: 8, charSpacing: 1.2, color: T.ink, align: 'right', valign: 'middle' });   // viñeta verde, texto en tinta
+  txt(s, String(n), { x: W - M - 1, y: FOOT_Y + 0.12, w: 1, h: 0.18, fontFace: F.num, fontSize: 8, color: T.muted, align: 'right' });
   hline(s, M, HEAD_Y, W - 2 * M, T.border, 0.75);
   // pie
   hline(s, M, FOOT_Y, W - 2 * M, T.border, 0.75);
@@ -332,23 +347,37 @@ function chrome(s, sec, n, kind = 'content') {
 
 // Slide de contenido: cabecera, bloque titular y pie. Devuelve la y donde empieza el contenido.
 let pageNo = 0;
-function content(sec, eyebrowText, title, lead) {
+function content(sec, eyebrowText, title, lead, hl = {}) {   // hl: opciones del titular (pt, minPt…)
   const s = newSlide(sec);
   pageNo++;
-  tagged(s, 'static', () => chrome(s, sec, pageNo));
-  if (eyebrowText) tagged(s, 'anim-eyebrow', () => eyebrow(s, eyebrowText, M, 0.82));
-  const { dy } = headline(s, title, { base: 1.68 });
+  tagged(s, 'static', () => chrome(s, sec, pageNo, 'content', eyebrowText || SECTIONS[sec]));
+  const { dy } = headline(s, title, { base: 1.68, ...hl });
   let y = 1.9 + dy;
   if (lead) { tagged(s, 'anim-lead', () => txt(s, lead, { x: M, y, w: 9.5, h: 0.3, fontSize: 14, color: T.muted })); y += 0.32; }
   if (NOTES[slideCount - 1]) s.addNotes(NOTES[slideCount - 1]);
   return { s, y: y + 0.3 };
 }
 
+// Titular a la izquierda y contenido a la derecha (v9, experimental). Devuelve la columna de contenido.
+// El contenido no se recentra (marca !!side): lo coloca quien llama entre y e yEnd.
+function contentSide(sec, eyebrowText, title, lead, { tw = 4.6, pt = 40, minPt = 30 } = {}) {
+  const s = newSlide(sec);
+  pageNo++;
+  tagged(s, 'static', () => chrome(s, sec, pageNo, 'content', eyebrowText || SECTIONS[sec]));
+  const lines = title.split('\n').length, top = 1.45;
+  const { lineY } = headline(s, title, { base: top + pt / 72 * 1.2 * lines, pt, minPt, w: tw });
+  if (lead) tagged(s, 'anim-lead', () => txt(s, lead, { x: M, y: lineY + 0.25, w: tw, h: 1.0, fontSize: 14, color: T.muted, valign: 'top' }));
+  s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 0.01, h: 0.01, fill: { type: 'none' }, line: { type: 'none' }, objectName: '!!side' });
+  if (NOTES[slideCount - 1]) s.addNotes(NOTES[slideCount - 1]);
+  const x = M + tw + 0.8;
+  return { s, x, w: W - M - x, y: top + 0.1, yEnd: 6.3 };
+}
+
 // Números gigantes (!!ghost01…): TODAS las diapositivas llevan todos, aparcados fuera del encuadre salvo en la suya.
 // Si uno aparece o desaparece entre dos diapositivas, Transformar no lleva la línea del titular: la funde desde cero.
 // Al pasar por su divisoria cruza de derecha a izquierda, más despacio que el resto (parallax).
 const SLIDES = [], GHOSTS = [];
-const GHOST = TECH ? { color: T.ink, transparency: 93 } : { color: T.ghost };
+const GHOST = { fontFace: F.num, ...(TECH ? { color: T.ink, transparency: 93 } : { color: T.ghost }) };
 const ghostBox = (s, g, x) => { const h = g.pt / 72; txt(s, g.text, { x, y: g.yBottom - h, w: W * 1.5, h, fontSize: g.pt, ...GHOST, valign: 'bottom', fit: 'none', wrap: false, objectName: '!!ghost' + g.key }); };
 function ghost(s, text, pt, x, yBottom) {
   const g = { key: String(GHOSTS.length).padStart(2, '0'), text, pt, yBottom, at: SLIDES.indexOf(s) };
@@ -361,11 +390,9 @@ async function divider(sec, num, title, lead, foot, kpis) {
   const s = newSlide(sec);
   pageNo++;
   FIRSTS.push(slideCount);
-  tagged(s, 'static', () => chrome(s, sec, pageNo, 'divider'));
-  tagged(s, 'static', () => ghost(s, num, 380, 0.3, FOOT_Y + 0.55));
-  await bleedImage(s, 'right', LIGHT ? 9.1 : 7.2, `r${String(slideCount).padStart(2, '0')}_0.jpg`, 'Imagen de sección', { fade: LIGHT ? 1.5 : 2.0, top: [0.55, 1.25] });
-  tagged(s, 'anim-eyebrow', () => eyebrow(s, `SECCIÓN ${num}`, M, 2.05));
-  const { dy } = headline(s, title, { base: 3.25, pt: 66 });
+  tagged(s, 'static', () => chrome(s, sec, pageNo, 'divider', `SECCIÓN ${+num}`));
+  tagged(s, 'static', () => ghost(s, num, 380, 6.4, FOOT_Y + 0.55));
+  const { dy } = headline(s, title, { base: 3.25, pt: 66, line: false });
   tagged(s, 'anim-lead', () => txt(s, lead, { x: M, y: 3.55 + dy, w: 6.2, h: 0.7, fontSize: 18 }));
   if (kpis) kpis.forEach(([v, l], i) => card(s, M + i * 1.9 - 0.15, 4.53 + dy, 1.75, 1.1));
   if (kpis) kpis.forEach(([v, l], i) => kpi(s, v, l, M + i * 1.9, 4.65 + dy, 1.8, 32));
@@ -376,7 +403,8 @@ async function divider(sec, num, title, lead, foot, kpis) {
 
 // Columna sin caja: icono en cuadrado al lado del título y texto debajo
 async function iconItem(s, ic, title, body, x, y, w, lines = 1, { pt = 15, bodyPt = 12 } = {}) {
-  const yb = Math.max(await iconText(s, ic, title, x, y, w, { pt }), y + pt / 72 * 1.25 * lines);
+  // sin icono (ic = null): solo el título; menos iconos por slide
+  const yb = Math.max(ic ? await iconText(s, ic, title, x, y, w, { pt }) : (txt(s, title, { x, y, w, h: pt / 72 * 1.25 * lines, fontFace: F.semi, fontSize: pt }), y), y + pt / 72 * 1.25 * lines);
   if (body) txt(s, body, { x, y: yb + 0.12, w, h: bodyPt > 12 ? 1.1 : 0.7, fontSize: bodyPt, color: T.muted });
 }
 
@@ -386,7 +414,7 @@ async function iconItem(s, ic, title, body, x, y, w, lines = 1, { pt = 15, bodyP
     await pres.writeFile({ fileName: OUT });
     console.log('OK', OUT, slideCount, 'slides');
   }
-  const api = { PX, H, F, FIRSTS, LIGHT, M, NOTES, ON, OPEN, SLIDES, T, TECH, W, WPLUS, background, bleedImage, card, chip, chips, chrome, content, crop, divider, eyebrow, ghost, glass, gradBlock, headline, hline, icon, iconItem, iconText, iconTile, imageSlot, kicker, kpi, logo, makeBackgrounds, newSlide, panel, parkGhosts, pres, rect, ruled, sep, station, sub, tagged, txt, vline, terminar };
+  const api = { PX, H, F, FIRSTS, LIGHT, M, NOTES, ON, OPEN, SLIDES, T, TECH, W, WPLUS, background, bleedImage, card, chip, chips, chrome, content, contentSide, crop, divider, eyebrow, ghost, glass, gradBlock, headline, hline, icon, iconItem, iconText, iconTile, imageSlot, kicker, kpi, logo, makeBackgrounds, measure, newSlide, panel, parkGhosts, pres, rect, ruled, sep, station, sub, tagged, txt, vline, terminar };
   Object.defineProperty(api, 'pageNo', { get: () => pageNo, set: (v) => { pageNo = v; } });
   return api;
 };

@@ -4,7 +4,7 @@ Marco de navegador que presenta un formato o una pantalla: barra con tres contro
 
 **Uso.** Pieza protagonista de slides y landings que muestran producto (skins, formatos, demos de UI). A 1920 px: 1224×728, barra de 54 px. La etiqueta («Pieza de ejemplo», «Ejemplo ilustrativo · Skin classic») aclara que el contenido es ficticio.
 
-**Forma.** Plano: sin borde, sin sombra y sin radio. La barra va en `surface-strong`, los controles son cuadrados y la vista lleva la **línea verde de 2 px** en su borde inferior, como toda imagen. El marco se distingue del fondo por el color de la barra, no por un contorno.
+**Forma.** Plano: sin borde, sin sombra y sin radio. La barra va en `surface-strong`, los controles son cuadrados y la vista va sin línea verde (D-43). El marco se distingue del fondo por el color de la barra, no por un contorno.
 
 **Lo que aporta el consumidor.** `.wm-browser` > `.wm-browser__chrome` (3 × `i.wm-browser__ctl`, `.wm-browser__url`, `.wm-browser__label`) + `.wm-browser__view` con la captura o la maqueta. Dentro, colores planos; sin degradados de relleno.
 

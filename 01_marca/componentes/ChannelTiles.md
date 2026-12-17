@@ -4,7 +4,7 @@ Mosaico de canales o propiedades (canales CTV de Love TV Channels, podcasts, ver
 
 **Uso.** Rejilla de 5 columnas y hasta 2 filas, normalmente con una columna lateral de argumentos (`wm-card` + `wm-list`, sin caja).
 
-**Forma.** Imagen en cuadrado recto, sin borde ni radio, con la **línea verde de 2 px** debajo. Mientras carga la imagen, la baldosa muestra un color plano.
+**Forma.** Imagen en cuadrado recto, sin borde, radio ni línea verde (D-43). Mientras carga la imagen, la baldosa muestra un color plano.
 
 **Lo que aporta el consumidor.** `.wm-tiles` con un `figure.wm-tile` por canal: `.wm-tile__img` (con `<img>` dentro o la imagen como fondo, recortada al cuadrado) y `figcaption.wm-tile__name`.
 

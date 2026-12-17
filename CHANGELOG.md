@@ -1,5 +1,53 @@
 # CHANGELOG · Sistema de diseño WEMASS
 
+## 2027.0.9 — 2026-12-17
+
+Cambios y arreglos acordados tras el mediakit v7 y la revisión del sistema.
+
+**Color**
+- **D-42** (Aceptada): en tema claro el verde no va como texto a ningún tamaño. `accent-text` (antes #6E9310) y `focus` pasan a `ink`; cifras, frases y etiquetas van en tinta con guion, marcador o subrayado `accent`. Sustituye la parte de color de D-24.
+- En tema oscuro, el texto sobre `accent-subtle` (`on-accent-subtle`; fuentes de AudienceGrid, `wm-tag--subtle`) pasa de `brand-green-light` a `ink` (blanco). `brand-green-light` no va como texto.
+- Diagramas (`pipeline-alt/instalar.py` y la guía de estilo del skill): el énfasis en claro pasa a tinta; el verde lo pone el relleno `accent-tint`.
+- Tema de BookStack: anillo de foco en tinta.
+
+**Líneas, imágenes y tarjetas**
+- **D-43** (Aceptada): ninguna imagen lleva línea verde debajo (`wm-thumb`, `wm-browser__view`, `wm-tile__img`; FormatCard, BrowserFrame, ChannelTiles); en tarjeta, la línea es de la tarjeta entera.
+- **Línea del titular**: va detrás del texto y, por defecto, con su borde superior a 1 px bajo el trazo más bajo de las letras (la «g» de Titillium Web Light baja 0,237 em bajo la línea base). Antes, ~0,3 em. En el generador (`headline`) y en `.wm-headline` / `.wm-hero`.
+- **Insignia W+** de FormatCard: en la esquina de la tarjeta, montada en el borde y por encima de todo.
+- **NumberedCard** sin icono; el título se alinea arriba con la placa del número (su primera línea, centrada en ella).
+- **Viñetas siempre cuadradas**, también en la página del brand book (tenía viñetas redondas).
+
+**Presentaciones**
+- **D-44** (Aceptada): en todas las slides numeradas el número de página va abajo a la derecha, en el pie; portada y cierre sin número. Corregidos brand book y PageHeader, que aún lo ponían en la cabecera.
+- **Sin barra lateral verde** en ningún bloque: «Medimos:» en las slides Hoy → 2027 pasa a línea de texto bajo un filete.
+- **Mediakit v7** (oscuro y claro): feedback del 16/12 (sin línea en portada, portadillas y cierre; número de página abajo a la derecha; sección arriba a la derecha y sin antetítulo; sin línea bajo imágenes; más maquetas a dos columnas; sin iconos si hay fotos; títulos sin punto; sin bloques morados grandes; slide final con mockup en ordenador, móvil y TV), slides mejoradas de la v6 modificada y posts reales en la slide de social.
+- `SlideLayout` y `SlideElements` actualizados a la v7.
+
+**Mediakit v8 y v9**
+- **v8**: sitelist 2027 en dos slides de Real World (web, audio y social con muros de logos; CTV con The Channel Store, Love TV y FAST/AVOD), con los logos originales y los textos y fuentes de la referencia.
+- **D-48** (Aceptada): cifras con el número en `ink` y el signo en `accent-text`; números en Montserrat SemiBold, nunca en cursiva. Arreglado: los números gigantes salían en cursiva (PowerPoint resolvía Montserrat en negrita a Bold Italic).
+- **D-49** (Aceptada): fondo oscuro de slides casi negro con matices azul y morado; portada sin texto pequeño en verde y última línea del titular en acento; celdas de logos discretas.
+- **D-50** (Aceptada): maqueta de titular a la izquierda (`contentSide`); opciones alternativas lado a lado (slide 5).
+- **v9** (oscuro y claro) recoge el feedback del 17/12 y los cambios hechos a mano sobre la v8 oscura. La versión web del mediakit y sus plantillas se hacen en `wemass-decks`.
+- El estilizador usa primero el catálogo de `maquetas.js` (21 maquetas) y cae en sus maquetas propias si el contenido no cabe; `catalogo:<maqueta>` en `plan.json` la fuerza. Arreglado: en Tech no generaba los fondos.
+
+**Estilizar cualquier presentación**
+- `construir.ps1 -Origen x.pptx` convierte cualquier `.pptx` al sistema, sin depender de que el origen sea el mediakit: `extraer.py` saca contenido, imágenes, tablas, gráficos y notas; `estilizar.js` elige maqueta por slide (portada, divisoria, cierre, tabla y gráfico nativos, numerada, cifras, texto con imagen, rejilla de imágenes, columnas, lista y posicional para diagramas) y la construye con el motor. Probado con tres presentaciones distintas, en claro y oscuro.
+- Cada ejecución deja `plan.json` (maqueta por slide, editable y reutilizable con `-Plan`) y `avisos.txt` (lo que hay que revisar). Cuerpo mínimo 14 pt; lo que no cabe se reparte en slides de continuación con aviso. Prácticas tomadas de PowerPoint Template Applier (Microsoft, MIT).
+- `imageSlot` admite `fija`: imagen de contenido que se centra con el texto, sin zoom ni máscaras.
+
+**Lectura por agentes y repositorio abierto**
+- `AGENTS.md` (y `GEMINI.md`, que remite a él) en el repositorio abierto: instrucciones para ChatGPT, Codex, Gemini, Claude, Copilot o Cursor, con las reglas que más se rompen. `llms.txt` y `00_CONTEXTO.md` recogen las reglas nuevas.
+- **Política**: cada versión del sistema se lleva también al repositorio abierto, sin material confidencial (`publico/LEEME-publicar.md`).
+- `SlideElements` ya no nombra carpetas internas (el filtro del repositorio abierto lo detuvo).
+
+**Exposición del sistema**
+- `05_ui/exposicion.html` reúne en una página: fundamentos, **elementos HTML base** con el tema, componentes y presentaciones (**maquetas de slide** y elementos de slide de la v7, claro y oscuro).
+- **Capa base opcional** en `wemass.css` (`class="wm-base"`): titulares, texto, listas con viñeta cuadrada, tablas, formularios, cita, código y desplegable con el tema. Especificidad 0: no cambia nada en las plataformas que no la usen.
+- `08_presentaciones/generador/recortes.py` saca los recortes y las maquetas de los renders (antes se hacían a mano).
+- Arreglado: los estilos propios de la página pisaban los títulos de los componentes.
+- `scripts/exportar-publico.py`: adaptado al texto nuevo de SlideElements; la versión pública sigue sin recortes ni maquetas.
+
 ## 2027.0.8 — 2026-12-15
 
 - **Sin sombras en slides, explícito** (`SlideLayout`, `llms.txt`): una prueba con ChatGPT puso sombra en la línea verde y otros elementos porque las librerías de `.pptx` (python-pptx y similares) las heredan del tema. La regla pasa a decirlo y a dar el remedio.

@@ -2,7 +2,7 @@
 import sys, zipfile, re, shutil
 from anim import timing
 from layout import back, center
-src, dst, firsts = sys.argv[1], sys.argv[2], {int(x) for x in sys.argv[3].split(',')}
+src, dst, firsts = sys.argv[1], sys.argv[2], {int(x) for x in sys.argv[3].split(',') if x} if len(sys.argv) > 3 else set()   # sin divisorias, vacío
 import json, os
 # Colores del degradado D-38 y de la superficie oscura, de 02_tokens/tokens.json (los alias «{otro-token}» se resuelven)
 _TK = {t['name']: t for t in json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', '02_tokens', 'tokens.json'), encoding='utf-8'))['color']['tokens']}
@@ -18,6 +18,7 @@ def grad(angle, *stops):
     return f'<a:gradFill rotWithShape="1"><a:gsLst>{gs}</a:gsLst><a:lin ang="{angle}" scaled="0"/></a:gradFill>'
 # variación dark tech: tarjeta de cristal (3A3FE1) y su luz verde (3A3FE2)
 TECH_FILLS = {'3A3FE1': grad(2700000, (0, G1, 36000), (55000, SURFACE, 72000), (100000, G2, 26000)),
+              '3A3FE3': grad(2700000, (0, G1, 10000), (55000, SURFACE, 34000), (100000, G2, 8000)),   # celda discreta (muros de logos)
               '3A3FE2': grad(0, (0, 'A0D618', 0), (50000, 'A0D618', 90000), (100000, 'A0D618', 0))}
 zin = zipfile.ZipFile(src); zout = zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED)
 # diapositivas cuya línea de titular puede transformarse desde la anterior (las dos tienen !!line)

@@ -1,6 +1,6 @@
 # WEMASS · Contexto del sistema de diseño
 
-> Pega este documento en las instrucciones de un Proyecto de Claude (o adjúntalo) para que cualquier conversación arranque con este contexto.
+> Pega este documento en las instrucciones de tu asistente (Proyecto de Claude, GPT personalizado o Proyecto de ChatGPT, Gem de Gemini…) o adjúntalo, para que cualquier conversación arranque con este contexto.
 
 ## Qué es
 
@@ -23,9 +23,11 @@ WEMASS es un marketplace de publicidad premium: web, mobile, audio y CTV desde u
 
 ## Lo esencial
 
-- Verde #A0D618 como único acento, nunca más de ~30 % de la composición. Texto sobre verde en azul noche, nunca blanco.
-- Fondos planos, sin imágenes; sin radios; sin bordes; contenido sin caja.
-- Titulares en Titillium Web Light, grandes, con la línea verde de 2 px que nace en el borde izquierdo de la página.
+- Verde #A0D618 como único acento, nunca más de ~30 % de la composición. Texto sobre verde en azul noche, nunca blanco. En tema claro el verde nunca va como texto: tinta con marca verde.
+- Fondos planos, sin imágenes; sin sombras, radios ni bordes; contenido sin caja; sin barras laterales verdes. Viñetas siempre cuadradas.
+- Titulares en Titillium Web Light, grandes, con la línea verde de 2 px que nace en el borde izquierdo de la página y va detrás del texto, a 1 px bajo las letras. Ninguna imagen lleva línea debajo.
+- En slides, número de página abajo a la derecha; portada y cierre sin número; títulos sin punto final.
+- Cifras: número en tinta (blanco en oscuro) y signo (+, >) en verde; números en Montserrat SemiBold, nunca en cursiva. En slides oscuras, fondo casi negro con matices azul y morado; en portada, nada de texto pequeño en verde. (D-48, D-49)
 - Titillium Web para todo el texto; Montserrat para números y elementos especiales.
 - Iconos Lucide de trazo 1,5, siempre junto a texto; en cuadrado en las entradas de bloque.
 - Todo lo pulsable responde a pasar, foco y pulsar.

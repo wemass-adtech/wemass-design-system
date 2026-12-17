@@ -70,7 +70,7 @@ def timing(x, morph=False, section=False):
     section: titular de divisoria, más grande, emerge más despacio. Todo arranca con el clic que trae la diapositiva."""
     sh = shapes(x)
     t = T()
-    roles = ('static', 'mask', 'kb-img', 'kb-frame', '!!ghost', '!!line', '!!navbar')
+    roles = ('static', 'mask', 'kb-img', 'kb-frame', '!!ghost', '!!line', '!!navbar', '!!side')
     content = [s for s in sh if s[1] not in roles and not s[1].startswith(('anim-', '!!ghost'))]
     tdur = 500 if section else 350
     title_end = 120 + tdur

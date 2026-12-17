@@ -2,7 +2,7 @@
 
 Cabecera de pieza: logotipo, descriptor separado por un filete vertical y meta de estado con punto verde, sobre un filete inferior.
 
-**Uso.** Arriba de toda slide, styleframe, landing interna o informe. El descriptor nombra el área («Creative studio / Templates de skins»); la meta, el contexto y la paginación. En slides, la meta lleva el número de página: «PRODUCTO · 5».
+**Uso.** Arriba de toda slide, styleframe, landing interna o informe. El descriptor nombra el área («Creative studio / Templates de skins»); la meta, el contexto y la paginación. En slides, la meta lleva la sección; el número de página va siempre abajo a la derecha, en el pie (D-44).
 
 **Cabecera compacta en slides.** Unos 75 px a 1920: logotipo de 140 px de ancho en y ≈ 32, filete vertical, descriptor en una línea («MEDIAKIT · H2 2026») y filete inferior en y = 76. Así el titular gana altura.
 
